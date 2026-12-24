@@ -1,6 +1,6 @@
 // keeps the last page that was opened, so the game starts without internet too. Online, the newest version always comes first
 // (this address may host other pages of the same person: only our own drawers are ever touched)
-const V='sammalindinu-131',PAGE='sammalindinu-pagina',FILES=['manifest.webmanifest','icona-180.png','icona-192.png','icona-512.png','icona-piena-512.png'];
+const V='sammalindinu-132',PAGE='sammalindinu-pagina',FILES=['manifest.webmanifest','icona-180.png','icona-192.png','icona-512.png','icona-piena-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).catch(()=>{}));});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('sammalindinu-')&&k!==V&&k!==PAGE)await caches.delete(k);await self.clients.claim();
  // the page that has just been opened was loaded before this helper existed: put it aside now
