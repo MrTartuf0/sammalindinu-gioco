@@ -1,0 +1,40 @@
+{
+ "id": "/sammalindinu-gioco/",
+ "name": "Sammalindinu",
+ "short_name": "Sammalindinu",
+ "description": "Un gioco originale in 3D ambientato a Terni e nella Conca Ternana. Per maggiorenni.",
+ "lang": "it",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#10161a",
+ "theme_color": "#10161a",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icona-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icona-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icona-piena-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
