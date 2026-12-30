@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="Sammalindinu"><meta property="og:description" content="Un gioco originale in 3D ambientato a Terni e nella Conca Ternana. Per maggiorenni."><meta property="og:url" content="https://mrtartuf0.github.io/sammalindinu-gioco/"><meta property="og:image" content="https://mrtartuf0.github.io/sammalindinu-gioco/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Cpath%20d%3D'M6%201h20l5%205v20l-5%205H6l-5-5V6z'%20fill%3D'%231b2126'%2F%3E%3Cpath%20d%3D'M1%2021h30v2H1z'%20fill%3D'%2312823f'%2F%3E%3Cpath%20d%3D'M1%2023h30v2H1z'%20fill%3D'%23c4162a'%2F%3E%3Cpath%20d%3D'M22%206H12L9%209v4l3%203h7l1%201v1l-1%201H9v3h11l3-3v-5l-3-3h-7l-1-1%201-1h9z'%20fill%3D'%23ffb43c'%2F%3E%3C%2Fsvg%3E"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icona-180.png"><meta name="theme-color" content="#10161a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sammalindinu"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker"in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <meta name="author" content="vit.rocks">
 <meta name="description" content="Gioco originale in 3D ambientato nella Conca Ternana. Mappa: © OpenStreetMap contributors (ODbL).">
-<style>html,body{margin:0;height:100%;background:#0e1214;overflow:hidden}canvas#c{width:100%;height:100%;display:block;outline:none}</style></head><body><canvas id="c" tabindex="0"></canvas><script>window.VERS="692";window.E0=[];window.onerror=function(m,u,l,c){var t=String(m)+" ("+(l||0)+":"+(c||0)+")";if(window.AVVON)window.AVVON(t);else window.E0.push(t);};window.addEventListener("load",function(){setTimeout(function(){if(window.AVVON)return;var d=document.createElement("pre");d.style.cssText="position:fixed;left:0;right:0;top:0;bottom:0;margin:0;padding:24px;overflow:auto;background:#0e1214;color:#e8e3d6;font:16px/1.5 sans-serif;white-space:pre-wrap;z-index:9";d.textContent="Questo browser non riesce ad aprire Sammalindinu: aggiornalo, o provane un altro.\nThis browser cannot open Sammalindinu: update it, or try another one.\n\n"+window.E0.join("\n")+"\n"+navigator.userAgent;document.body.appendChild(d);},1200);});</script>
+<style>html,body{margin:0;height:100%;background:#0e1214;overflow:hidden}canvas#c{width:100%;height:100%;display:block;outline:none}</style></head><body><canvas id="c" tabindex="0"></canvas><script>window.VERS="694";window.E0=[];window.onerror=function(m,u,l,c){var t=String(m)+" ("+(l||0)+":"+(c||0)+")";if(window.AVVON)window.AVVON(t);else window.E0.push(t);};window.addEventListener("load",function(){setTimeout(function(){if(window.AVVON)return;var d=document.createElement("pre");d.style.cssText="position:fixed;left:0;right:0;top:0;bottom:0;margin:0;padding:24px;overflow:auto;background:#0e1214;color:#e8e3d6;font:16px/1.5 sans-serif;white-space:pre-wrap;z-index:9";d.textContent="Questo browser non riesce ad aprire Sammalindinu: aggiornalo, o provane un altro.\nThis browser cannot open Sammalindinu: update it, or try another one.\n\n"+window.E0.join("\n")+"\n"+navigator.userAgent;document.body.appendChild(d);},1200);});</script>
 <script id="core">
 'use strict';
 // ===== what old browsers lack (iPhones before iOS 16.4): the page and the threads both start here =====
@@ -13780,8 +13780,8 @@ const PRN=300;function predict(b,out){const c={p:b.p.slice(),v:b.v.slice(),w:b.w
 // ---- the cars ----
 // d: what a car is like, taken from the city's vehicle (width, length, height, wheels, radius of a wheel)
 function mkCar(id,team,d){const hc=d.H*.36,ht=(d.H-.24)/2;return{id,team,d,hc,ht,oy:.24+ht-hc,p:[0,hc,0],v:[0,0,0],w:[0,0,0],l:[1,0,0],u:[0,1,0],f:[0,0,1],I:[(d.L*d.L+d.H*d.H)/12*1.1,(d.L*d.L+d.W*d.W)/12*1.1,(d.W*d.W+d.H*d.H)/12*1.35],gas:.34,on:0,c:[0,0,0,0],n:[0,1,0],air:0,
- j:0,jt:0,jh:0,dj:0,fl:0,fx:0,fz:0,jp:0,fix:0,flat:0,sup:0,jet:0,dead:0,st:0,spin:0,hb:-1,ko:0,ct:{th:0,st:0,pi:0,ya:0,ro:0,j:0,b:0,h:0},tr:null};}
-function place(c,x,z,yaw,y){c.p[0]=x;c.p[1]=(y||0)+c.hc;c.p[2]=z;c.v.fill(0);c.w.fill(0);const s=Math.sin(yaw),k=Math.cos(yaw);c.f=[s,0,k];c.l=[k,0,-s];c.u=[0,1,0];c.on=4;c.air=0;c.j=c.jt=c.jh=c.dj=c.fl=c.fix=c.flat=c.sup=c.jet=c.dead=c.st=c.ko=0;c.jp=1;c.tr=null;}
+ j:0,jt:0,jh:0,dj:0,fl:0,fx:0,fz:0,jp:0,fix:0,fd:1,flat:0,tg:0,tn:[0,1,0],sup:0,jet:0,dead:0,st:0,spin:0,hb:-1,ko:0,ct:{th:0,st:0,pi:0,ya:0,ro:0,j:0,b:0,h:0},tr:null};}
+function place(c,x,z,yaw,y){c.p[0]=x;c.p[1]=(y||0)+c.hc;c.p[2]=z;c.v.fill(0);c.w.fill(0);const s=Math.sin(yaw),k=Math.cos(yaw);c.f=[s,0,k];c.l=[k,0,-s];c.u=[0,1,0];c.on=4;c.air=0;c.j=c.jt=c.jh=c.dj=c.fl=c.fix=c.flat=c.tg=c.sup=c.jet=c.dead=c.st=c.ko=0;c.jp=1;c.tr=null;}
 const X=[0,0,0];const crs=(a,b,o)=>{const x=a[1]*b[2]-a[2]*b[1],y=a[2]*b[0]-a[0]*b[2],z=a[0]*b[1]-a[1]*b[0];o[0]=x;o[1]=y;o[2]=z;return o;};
 // a push of size j (speed) along n, given at the point r from the centre
 function imp(c,nx,ny,nz,rx,ry,rz,j,k=1){c.v[0]+=nx*j;c.v[1]+=ny*j;c.v[2]+=nz*j;const tx=(ry*nz-rz*ny)*j*k,ty=(rz*nx-rx*nz)*j*k,tz=(rx*ny-ry*nx)*j*k,a=(tx*c.l[0]+ty*c.l[1]+tz*c.l[2])/c.I[0],b=(tx*c.u[0]+ty*c.u[1]+tz*c.u[2])/c.I[1],d=(tx*c.f[0]+ty*c.f[1]+tz*c.f[2])/c.I[2];for(let i=0;i<3;i++)c.w[i]+=c.l[i]*a+c.u[i]*b+c.f[i]*d;}
@@ -13791,6 +13791,11 @@ const spd=(c,rx,ry,rz)=>[c.v[0]+c.w[1]*rz-c.w[2]*ry,c.v[1]+c.w[2]*rx-c.w[0]*rz,c
 const TRV=.13,KS=420,DS=30;
 // how tight it turns at a given speed (one over the radius)
 const curv=v=>{v=v<0?-v:v;return v<6?.235-.0135*v:v<16?.154-.0066*(v-6):.088-.0034*Math.min(10,v-16);};
+// it lies on something with one side, the nose or the roof: the roof goes back towards n (at most at the speed m, k: how firmly), the spin around n is left alone. Quite upside down it rolls over a flank, never over the nose
+function level(c,nx,ny,nz,m,k,h){const u=c.u,w=c.w,f=c.f,d=u[0]*nx+u[1]*ny+u[2]*nz;let x,y,z,g;if(d<-.5){x=f[0]*c.fd;y=f[1]*c.fd;z=f[2]*c.fd;g=m;}else{x=u[1]*nz-u[2]*ny;y=u[2]*nx-u[0]*nz;z=u[0]*ny-u[1]*nx;const s=Math.sqrt(x*x+y*y+z*z);g=Math.min(m,Math.atan2(s,d)*9)/(s||1);}
+ const n=w[0]*nx+w[1]*ny+w[2]*nz,q=Math.min(1,k*h);w[0]+=(x*g-w[0]+nx*n)*q;w[1]+=(y*g-w[1]+ny*n)*q;w[2]+=(z*g-w[2]+nz*n)*q;}
+// a hop, and over: to the side the stick asks for, or the one it already leans to
+function right(c){const n=c.tn,v=c.v,l=c.l,s=c.ct.st||c.ct.ya||c.ct.ro,a=v[0]*n[0]+v[1]*n[1]+v[2]*n[2],g=Math.max(0,3.1-Math.max(0,a));c.fd=s>.3?1:s<-.3?-1:l[0]*n[0]+l[1]*n[1]+l[2]*n[2]>0?1:-1;for(let i=0;i<3;i++)v[i]+=n[i]*g;c.fix=.50;c.fl=0;c.flat=0;c.j=1;c.jt=0;c.jh=0;c.dj=1;}
 function carStep(c,h,ev){const k=c.ct,p=c.p,v=c.v,w=c.w,l=c.l,u=c.u,f=c.f,d=c.d;if(c.dead>0){c.dead-=h;return;}
  // a flip hangs in the air for as long as it lasts, or the nose would dig into the grass
  v[1]-=GR*(c.fl>0?.34:1)*h;
@@ -13798,7 +13803,7 @@ function carStep(c,h,ev){const k=c.ct,p=c.p,v=c.v,w=c.w,l=c.l,u=c.u,f=c.f,d=c.d;
  let on=0,nx=0,ny=0,nz=0;for(let i=0;i<4;i++){const wx=i&1?-d.wx:d.wx,wz=i<2?d.wf:d.wr,wy=d.r-c.hc,rx=l[0]*wx+u[0]*wy+f[0]*wz,ry=l[1]*wx+u[1]*wy+f[1]*wz,rz=l[2]*wx+u[2]*wy+f[2]*wz,q=sd(p[0]+rx,p[1]+ry,p[2]+rz),cp=d.r+TRV-q;c.c[i]=0;if(cp<=0||cp>.9||N[0]*u[0]+N[1]*u[1]+N[2]*u[2]<.35)continue;const a=N[0],b=N[1],e=N[2],s=spd(c,rx,ry,rz),vn=s[0]*a+s[1]*b+s[2]*e;c.c[i]=cp;on++;nx+=a;ny+=b;nz+=e;
   let F=KS*cp-DS*vn*(vn>0?2.1:1);if(cp>TRV*2)F+=KS*4*(cp-TRV*2);F=cl(F,0,170);imp(c,a,b,e,rx,ry,rz,F*h/4);if(cp>TRV*2.6){const g=(cp-TRV*2.6)*.4;p[0]+=a*g;p[1]+=b*g;p[2]+=e*g;if(vn<0)imp(c,a,b,e,rx,ry,rz,-vn/ease(c,a,b,e,rx,ry,rz)*.6);}}
  const was=c.on;c.on=on;const sf=dot(v,f);
- if(on>=3){const m=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);nx*=m;ny*=m;nz*=m;c.n[0]=nx;c.n[1]=ny;c.n[2]=nz;if(c.air>.25&&ev)ev('land',c,c.air);c.air=0;if(c.jt>.06||!c.j){c.j=0;c.dj=0;c.fl=0;}
+ if(on>=3){const m=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);nx*=m;ny*=m;nz*=m;c.n[0]=nx;c.n[1]=ny;c.n[2]=nz;if(c.air>.25&&ev)ev('land',c,c.air);c.air=0;c.tg=0;c.fix=0;if(c.jt>.06||!c.j){c.j=0;c.dj=0;c.fl=0;}
   // along the surface: forward and sideways
   let a=f[0]*nx+f[1]*ny+f[2]*nz,gx=f[0]-nx*a,gy=f[1]-ny*a,gz=f[2]-nz*a;const q=1/(Math.sqrt(gx*gx+gy*gy+gz*gz)||1);gx*=q;gy*=q;gz*=q;const sx=ny*gz-nz*gy,sy=nz*gx-nx*gz,sz=nx*gy-ny*gx;let vf=v[0]*gx+v[1]*gy+v[2]*gz,vs=v[0]*sx+v[1]*sy+v[2]*sz;const th=k.b&&c.gas>0?1:k.th;let ac=0;
   if(Math.abs(th)>.04){if(vf*th<-.4)ac=36*Math.sign(th);else{const s=Math.abs(vf);ac=th*(s<VT-1?17-(17-2)*s/(VT-1):s<VT?2*(VT-s):0);}}else ac=-cl(vf/h,-5.2,5.2);
@@ -13808,21 +13813,31 @@ function carStep(c,h,ev){const k=c.ct,p=c.p,v=c.v,w=c.w,l=c.l,u=c.u,f=c.f,d=c.d;
   c.st+=(k.st-c.st)*Math.min(1,14*h);const yr=-c.st*curv(sf)*sf*(k.h?1.75:1),wn=w[0]*nx+w[1]*ny+w[2]*nz,g=(yr-wn)*Math.min(1,(k.h?9:17)*h);w[0]+=nx*g;w[1]+=ny*g;w[2]+=nz*g;
   // the rest of the spin dies on the tyres
   {const n2=w[0]*nx+w[1]*ny+w[2]*nz,e=Math.exp(-5.5*h);w[0]=nx*n2+(w[0]-nx*n2)*e;w[1]=ny*n2+(w[1]-ny*n2)*e;w[2]=nz*n2+(w[2]-nz*n2)*e;}}
- else{c.air+=h;c.st+=(0-c.st)*Math.min(1,6*h);
+ else{// touching with one or two wheels, a flank, the nose or the roof is not flying: the stick no longer spins the car, the ground stops it and puts it back on its wheels
+  if(on){const m=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);c.tn[0]=nx*m;c.tn[1]=ny*m;c.tn[2]=nz*m;c.tg=.10;}else if(c.tg>0)c.tg-=h;
+  const T=c.tn,tc=c.tg>0&&!(c.j&&c.jt<.16)?1:0;if(!tc)c.air+=h;c.st+=((on?k.st:0)-c.st)*Math.min(1,(on?14:6)*h);
   // just off a wall or the net above, without having jumped: it is still being pulled back for a moment
-  if(c.air<.16&&!c.j&&c.n[1]<.9){const s=3.2+Math.min(8.2,len(v)*.44);for(let i=0;i<3;i++)v[i]-=c.n[i]*s*h;}
-  if(on)for(let i=0;i<3;i++)w[i]*=1-1.4*h;
+  if(c.air<.16&&!c.j&&c.n[1]<.9&&!on){const s=3.2+Math.min(8.2,len(v)*.44);for(let i=0;i<3;i++)v[i]-=c.n[i]*s*h;}
   if(c.fix>0){// back on its wheels
-   c.fix-=h;const g=sd(p[0],p[1],p[2]);X[0]=0;X[1]=1;X[2]=0;if(g<3&&N[1]>.3){X[0]=N[0];X[1]=N[1];X[2]=N[2];}const ax=u[1]*X[2]-u[2]*X[1],ay=u[2]*X[0]-u[0]*X[2],az=u[0]*X[1]-u[1]*X[0],dn=dot(u,X),e=dn<-.96?1:0;for(let i=0;i<3;i++)w[i]+=(([ax,ay,az][i]+(e?f[i]:0))*8.5-w[i])*Math.min(1,13*h);}
+   c.fix-=h;const g=sd(p[0],p[1],p[2]);X[0]=0;X[1]=1;X[2]=0;if(g<3&&N[1]>.3){X[0]=N[0];X[1]=N[1];X[2]=N[2];}level(c,X[0],X[1],X[2],9.5,20,h);{const q=w[0]*X[0]+w[1]*X[1]+w[2]*X[2],e=q*Math.min(1,5*h);for(let i=0;i<3;i++)w[i]-=X[i]*e;}if(c.fix<=0){c.dj=1;for(let i=0;i<3;i++)w[i]*=.4;}}
   else if(c.fl>0){// a flip is one full turn, always the same length; pulling the stick the other way stops the part around the nose
    c.fl-=h;const T=FT-c.fl,r=Math.PI*2/FT*1.0,can=c.fx*k.pi<-.35&&T>.05?0:1;if(!can)c.fc=1;const X0=c.fc?0:c.fx,m=r*Math.min(1,T/.06),a=X0*m,b=c.fz*m;const e=Math.min(1,30*h);for(let i=0;i<3;i++)w[i]+=(l[i]*a+f[i]*b-w[i])*e;
    if(c.fl<=0)for(let i=0;i<3;i++)w[i]*=.30;}
-  else{const wl=dot(w,l),wu=dot(w,u),wf=dot(w,f);let a=k.pi*12.2-wl*(2.8*(1-Math.abs(k.pi))+.15),b=-k.ya*9.2-wu*(2.1*(1-Math.abs(k.ya))+.10),e=k.ro*31-wf*4.6;for(let i=0;i<3;i++)w[i]+=(l[i]*a+u[i]*b+f[i]*e)*h;const m=len(w);if(m>WM){const q=WM/m;w[0]*=q;w[1]*=q;w[2]*=q;}}
+  else if(tc){const d=dot(u,T),q=dot(w,T);
+   // on the roof it slides, slower and slower, and does not roll; tipped any other way it comes down on its wheels
+   if(d<-.35)for(let i=0;i<3;i++)w[i]*=1-Math.min(1,10*h);else level(c,T[0],T[1],T[2],7.5,on?13:16,h);
+   if(on){// what still touches pulls, steers and grips
+    let a=dot(f,T),gx=f[0]-T[0]*a,gy=f[1]-T[1]*a,gz=f[2]-T[2]*a;const m=1/(Math.sqrt(gx*gx+gy*gy+gz*gz)||1);gx*=m;gy*=m;gz*=m;const sx=T[1]*gz-T[2]*gy,sy=T[2]*gx-T[0]*gz,sz=T[0]*gy-T[1]*gx,vf=v[0]*gx+v[1]*gy+v[2]*gz,vs=v[0]*sx+v[1]*sy+v[2]*sz,e=Math.abs(vf)<VT-1||vf*k.th<0?k.th*(on>1?14:7)*h:0,st=(T[1]>.92?1.5:3.2+Math.min(8.2,len(v)*.44))*(on>1?1:.5)*h,dv=cl(-vs*(k.h?.6:5)*h,-22*h,22*h);v[0]+=gx*e+sx*dv-T[0]*st;v[1]+=gy*e+sy*dv-T[1]*st;v[2]+=gz*e+sz*dv-T[2]*st;
+    const y=(-c.st*curv(vf)*vf-q)*Math.min(1,10*h);for(let i=0;i<3;i++)w[i]+=T[i]*y;}
+   else{const e=q*Math.min(1,3.5*h),r=Math.min(1,.9*h),a=dot(v,T);for(let i=0;i<3;i++){w[i]-=T[i]*e;v[i]-=(v[i]-T[i]*a)*r;}}}
+  else{const wl=dot(w,l),wu=dot(w,u),wf=dot(w,f);const kp=k.pa??k.pi;let a=kp*12.2-wl*(2.8*(1-Math.abs(kp))+.15),b=-k.ya*9.2-wu*(2.1*(1-Math.abs(k.ya))+.10),e=k.ro*31-wf*4.6;for(let i=0;i<3;i++)w[i]+=(l[i]*a+u[i]*b+f[i]*e)*h;const m=len(w);if(m>WM){const q=WM/m;w[0]*=q;w[1]*=q;w[2]*=q;}
+   // coming down with the stick let go: just above the grass the wheels turn towards it by themselves
+   if(!k.b&&c.air>.2&&v[1]<-1.5&&kp*kp+k.ro*k.ro<.06){const g=sd(p[0],p[1],p[2]),t=(g-c.hc)/-v[1];if(t<.42&&N[1]>.7)level(c,N[0],N[1],N[2],5,5*(1-Math.abs(k.ya)*.5),h);}}
   if(k.th&&!(k.b&&c.gas>0)){const a=k.th*.8*h;v[0]+=f[0]*a;v[1]+=f[1]*a;v[2]+=f[2]*a;}}
  // the jump: a push, more for as long as the key is held; then once more in the air, or a flip if the stick is leaning
  const pr=k.j&&!c.jp;c.jp=k.j?1:0;if(c.j)c.jt+=h;
- if(pr){if(on>=2||was>=3){if(!c.j){c.j=1;c.jt=0;c.jh=1;c.dj=0;for(let i=0;i<3;i++)v[i]+=u[i]*JV;c.on=0;if(ev)ev('jump',c,1);}}
-  else if(c.flat>.02&&u[1]<.55&&!c.fix){c.fix=.62;v[1]+=4.4;c.flat=0;if(ev)ev('jump',c,0);}
+ if(pr&&!(c.fix>0)){if(on>=2||was>=3||on&&dot(u,c.tn)>.55){if(!c.j||c.jt>.3){c.j=1;c.jt=0;c.jh=1;c.dj=0;{const a=on<3&&was<3?.7:0;for(let i=0;i<3;i++)v[i]+=(u[i]*(1-a)+c.tn[i]*a)*JV;}c.on=0;c.tg=0;if(ev)ev('jump',c,1);}}
+  else if(c.tg>0&&!(c.j&&c.jt<.16)){right(c);if(ev)ev('jump',c,0);}
   else if(!c.dj&&(!c.j||c.jt<DT)){c.dj=1;const a=cl(k.pi,-1,1),b=cl(k.st||k.ya,-1,1),m=Math.sqrt(a*a+b*b);if(m>.42){// flip: along the ground, wherever the nose points
      const q=Math.sqrt(f[0]*f[0]+f[2]*f[2])||1,hx=f[0]/q,hz=f[2]/q,fw=a/m,sd_=b/m,s=v[0]*hx+v[2]*hz,back=fw*s<-1?1:0,kf=5.4*(back?1.07*(1+1.3*Math.abs(s)/VM):1),ks=5.4*(1+.8*Math.abs(s)/VM);v[0]+=hx*fw*kf-hz*sd_*ks;v[2]+=hz*fw*kf+hx*sd_*ks;v[1]=cl(v[1]*.35,p[1]<2.4?2.9:.9,3.2);c.fl=FT;c.fx=fw;c.fz=sd_;c.fc=0;if(ev)ev('flip',c,m);}
     else{for(let i=0;i<3;i++)v[i]+=u[i]*JV;if(ev)ev('jump',c,2);}}}
@@ -13830,16 +13845,19 @@ function carStep(c,h,ev){const k=c.ct,p=c.p,v=c.v,w=c.w,l=c.l,u=c.u,f=c.f,d=c.d;
  // the gas, lit
  const jet=k.b&&c.gas>0?1:0;if(jet){for(let i=0;i<3;i++)v[i]+=f[i]*ABO*h;c.gas=Math.max(0,c.gas-BPS*h);}if(jet!==c.jet){c.jet=jet;if(ev)ev('jet',c,jet);}
  const s=len(v);if(s>VM){const q=1-(1-VM/s)*Math.min(1,14*h);v[0]*=q;v[1]*=q;v[2]*=q;}c.sup=s>VM*.93?Math.min(1,c.sup+h*4):Math.max(0,c.sup-h*3);
- const wm=len(w);if(wm>8.2){const q=8.2/wm;w[0]*=q;w[1]*=q;w[2]*=q;}
+ const wm=len(w),wx=c.fix>0?10:8.2;if(wm>wx){const q=wx/wm;w[0]*=q;w[1]*=q;w[2]*=q;}
  p[0]+=v[0]*h;p[1]+=v[1]*h;p[2]+=v[2]*h;
  // turn the three axes, and square them again
  {const a=w[0]*h,b=w[1]*h,e=w[2]*h;for(const q of[u,f]){const x=q[0],y=q[1],z=q[2];q[0]+=b*z-e*y;q[1]+=e*x-a*z;q[2]+=a*y-b*x;}const m=1/len(f);f[0]*=m;f[1]*=m;f[2]*=m;const g=dot(u,f);u[0]-=f[0]*g;u[1]-=f[1]*g;u[2]-=f[2]*g;const n=1/len(u);u[0]*=n;u[1]*=n;u[2]*=n;crs(u,f,l);}
  // the body against the cage: eight corners, and the roof line
- let bt=0;const W=d.W/2,L=d.L/2;for(let i=0;i<10;i++){const x=(i&1?-W:W)*(i&4||i>7?.86:1),y=c.oy+(i>7?c.ht:i&4?c.ht*.55:-c.ht),z=i>7?0:(i&2?-L:L)*(i&4?.94:1),rx=l[0]*x+u[0]*y+f[0]*z,ry=l[1]*x+u[1]*y+f[1]*z,rz=l[2]*x+u[2]*y+f[2]*z,q=sd(p[0]+rx,p[1]+ry,p[2]+rz);if(q>=0)continue;const a=N[0],b=N[1],e=N[2];if(on>=3&&!(i&4)&&i<8&&a*u[0]+b*u[1]+e*u[2]>.8&&q>-.2)continue;bt=1;const g=Math.min(.5,-q*.55);p[0]+=a*g;p[1]+=b*g;p[2]+=e*g;const sv=spd(c,rx,ry,rz),vn=sv[0]*a+sv[1]*b+sv[2]*e;if(vn>=0)continue;const j=-(1+(vn<-3?.22:0))*vn/ease(c,a,b,e,rx,ry,rz);imp(c,a,b,e,rx,ry,rz,j);
+ let bt=0,bx=0,by=0,bz=0;const W=d.W/2,L=d.L/2;for(let i=0;i<10;i++){const x=(i&1?-W:W)*(i&4||i>7?.86:1),y=c.oy+(i>7?c.ht:i&4?c.ht*.55:-c.ht),z=i>7?0:(i&2?-L:L)*(i&4?.94:1),rx=l[0]*x+u[0]*y+f[0]*z,ry=l[1]*x+u[1]*y+f[1]*z,rz=l[2]*x+u[2]*y+f[2]*z,q=sd(p[0]+rx,p[1]+ry,p[2]+rz);if(q>=0)continue;const a=N[0],b=N[1],e=N[2];if(on>=3&&!(i&4)&&i<8&&a*u[0]+b*u[1]+e*u[2]>.8&&q>-.2)continue;bt=1;bx+=a;by+=b;bz+=e;const g=Math.min(.5,-q*.55);p[0]+=a*g;p[1]+=b*g;p[2]+=e*g;const sv=spd(c,rx,ry,rz),vn=sv[0]*a+sv[1]*b+sv[2]*e;if(vn>=0)continue;const j=-(1+(vn<-3?.22:0))*vn/ease(c,a,b,e,rx,ry,rz);imp(c,a,b,e,rx,ry,rz,j);
    const tx=sv[0]-vn*a,ty=sv[1]-vn*b,tz=sv[2]-vn*e,tl=Math.sqrt(tx*tx+ty*ty+tz*tz);if(tl>.05){const q2=Math.min(.18*j,tl/ease(c,tx/tl,ty/tl,tz/tl,rx,ry,rz));imp(c,-tx/tl,-ty/tl,-tz/tl,rx,ry,rz,q2,.7);}if(vn<-4&&ev)ev('bump',c,-vn);}
  // the middle of the car must never leave the cage, whatever happens
  {const q=sd(p[0],p[1],p[2]);if(q<.35){const g=.35-q;p[0]+=N[0]*g;p[1]+=N[1]*g;p[2]+=N[2]*g;const vn=dot(v,N);if(vn<0)for(let i=0;i<3;i++)v[i]-=N[i]*vn*1.1;}}
- if(bt&&u[1]<.55&&on<3){c.flat+=h;c.fl=0;if(c.flat>1.6&&!c.fix){c.fix=.62;v[1]+=4.2;c.flat=0;}}else if(!bt)c.flat=0;
+ if(bt&&on<3){const m=1/(Math.sqrt(bx*bx+by*by+bz*bz)||1);bx*=m;by*=m;bz*=m;const g=u[0]*bx+u[1]*by+u[2]*bz;
+  // a wall met with the flank or the roof is only a bump: the car stays in the air. The floor, always; a wall, when the wheels look at it
+  if(by>.5||g>.45){if(!on){c.tn[0]=bx;c.tn[1]=by;c.tn[2]=bz;}c.tg=.14;c.fl=0;if(g<-.35&&!(c.fix>0)){c.flat+=h;const k=c.ct;// upside down: as soon as one asks for anything, or by itself after a moment
+    if(c.flat>.6||c.flat>.14&&(Math.abs(k.th)>.1||Math.abs(k.st)>.3||Math.abs(k.pi)>.3))right(c);}else if(!(c.fix>0))c.flat+=h*.001;}}else if(!(c.tg>0))c.flat=0;
  c.spin+=sf*h/d.r;if(c.ko>0)c.ko-=h;}
 // ---- car and cake ----
 const kick=s=>s<5?.62:s<24?.62-.0042*(s-5):Math.max(.26,.54-.012*(s-24));
@@ -14009,7 +14027,7 @@ function read(N,d,s,n){const M=N.M,b=M.b,len=d.byteLength;if(len<9||d.getUint8(2
    for(let i=0;i<3;i++){b.p[i]=Y.p[i];b.v[i]=Y.v[i];b.w[i]=Y.w[i];b.q[i]=Y.q[i];}b.q[3]=Y.q[3];b.k=Y.k;b.r=Y.r;b.n=Y.n;b.on=0;const re=b.off;out|=256;b.sq=sq;b.ow=s;
    if(take===2){N.ph=0;b.by=by<M.cars.length?by:-1;if(re){b.off=0;if(N.fresh)N.fresh();}else if(b.by>=0&&N.touch)N.touch(M.cars[b.by]);}if(b.k<=.02&&!b.off&&N.broke)N.broke();}}
  for(let i=0;i<nc;i++){if(len<Q.o+33)break;const a=Q.b(),e=Q.b(),id=a&7,c=M.cars[id],X=N.X[id]||N.X[0],P=Q.v(X.p,PS),q=Q.v([0,0,0],32767);Q.v(X.v,VK);Q.v(X.w,WK);const th=Q.c(),sr=Q.c(),pi=Q.c(),ya=Q.c(),ro=Q.c(),gas=Q.b()/255,jt=Q.b()/100;let fl=0,fx=0,fz=0;if(e&2){if(len<Q.o+3)break;fl=Q.b()/255*D.FT;fx=Q.c();fz=Q.c();}
-  if(!c||N.own[id]!==s)continue;const u=X.ct;ax3(q,X);u.th=th;u.st=sr;u.pi=pi;u.ya=ya;u.ro=ro;u.b=a&64?1:0;u.h=a&128?1:0;u.j=e&1;X.jp=u.j;X.gas=gas;X.dead=0;X.on=c.on;X.air=c.air;for(let i=0;i<3;i++)X.n[i]=c.n[i];X.st=c.st;X.flat=0;X.j=a&16?1:0;X.dj=a&32?1:0;X.jt=jt;X.jh=e&4?1:0;X.fl=fl;X.fx=fx;X.fz=fz;X.fc=e&8?1:0;X.fix=e&16?.3:0;
+  if(!c||N.own[id]!==s)continue;const u=X.ct;ax3(q,X);u.th=th;u.st=sr;u.pi=pi;u.ya=ya;u.ro=ro;u.b=a&64?1:0;u.h=a&128?1:0;u.j=e&1;X.jp=u.j;X.gas=gas;X.dead=0;X.on=c.on;X.air=c.air;for(let i=0;i<3;i++)X.n[i]=c.n[i];X.st=c.st;X.flat=0;X.j=a&16?1:0;X.dj=a&32?1:0;X.jt=jt;X.jh=e&4?1:0;X.fl=fl;X.fx=fx;X.fz=fz;X.fc=e&8?1:0;X.fix=e&16?.3:0;X.tg=0;X.fd=D.dot(X.w,X.f)<0?-1:1;
   const dead=a&8?1:0;if(dead){Object.assign(c.ct,u);c.jp=u.j;if(!(c.dead>0)&&N.ev)N.ev('gone',c);c.dead=Math.max(c.dead,.4);continue;}if(c.dead>0&&!(n>(c.dw||0))){continue;}
   const sn=c.dead>0?1:0;if(!c.j&&X.j&&c.on>=2&&N.ev)N.ev('jump',c,1);if(!(c.fl>0)&&fl>0&&N.ev)N.ev('flip',c,1);
   for(let i=0;i<st;i++){if(i===st-1)keep(N,id,X);D.carStep(X,H,null);}if(!st)keep(N,id,X);for(let i=0;i<3;i++)X.p[i]+=X.v[i]*fr;
@@ -24075,7 +24093,8 @@ HK.step.push(bvtStep);HK.draw.push(bvtDraw);
 // ===== what is new: opened by itself once after an update, then from the line with the version =====
 const NOVI={
  // newest first: name, where or how, in two languages
- L:[['mor',['Ombre morbide','Soft shadows'],['Via i dentini dal bordo delle ombre, a tutti i livelli di grafica e anche sui telefoni. Sui computer l\u2019ombra è netta dove tocca chi la fa e si sfuma allontanandosi, come succede col sole vero: guarda i piedi e poi la testa della tua.','No more little teeth along the edges of shadows, at every graphics level and on phones too. On computers a shadow is crisp where it touches whoever casts it and blurs further away, as it does under the real sun: look at the feet and then at the head of your own.']],
+ L:[['drd',['Lu Derby si guida meglio','Lu Derby drives better'],['La macchina che tocca per terra con due ruote, con un fianco o col muso non gira più a trottola: ricade sulle ruote in meno di mezzo secondo e intanto si continua a guidare. Sottosopra striscia, non rotola: basta dare gas o premere il salto e si rialza, dalla parte che scegli. Con la tastiera e sul telefono, se salti mentre dai gas il muso resta dritto: per abbassarlo lascia e ripremi.','A car touching the ground with two wheels, a flank or its nose no longer spins like a top: it drops back on its wheels in less than half a second and you keep driving meanwhile. Upside down it slides instead of rolling: give it some gas or press jump and it gets up, to the side you choose. With keys and on the phone, if you jump while on the gas the nose stays level: to lower it, let go and press again.']],
+  ['mor',['Ombre morbide','Soft shadows'],['Via i dentini dal bordo delle ombre, a tutti i livelli di grafica e anche sui telefoni. Sui computer l\u2019ombra è netta dove tocca chi la fa e si sfuma allontanandosi, come succede col sole vero: guarda i piedi e poi la testa della tua.','No more little teeth along the edges of shadows, at every graphics level and on phones too. On computers a shadow is crisp where it touches whoever casts it and blurs further away, as it does under the real sun: look at the feet and then at the head of your own.']],
   ['cie',['Il cielo è libero','The sky is clear'],['Con l\u2019elicottero e l\u2019ultraleggero non si sbatte più contro muri che non si vedono: ogni muro finisce dove finisce quello che vedi. E i <b>tetti adesso reggono</b>: ci atterri e ci cadi sopra anche se sono a falde, a denti o di una pensilina, e pure sulla tribuna dello stadio. Il cielo finisce solo ai monti e molto in alto, e te lo dice una scritta.','With the helicopter and the microlight you no longer crash into walls you cannot see: every wall ends where what you see ends. And <b>roofs now hold</b>: you can land and fall on them even if they are pitched, saw-toothed or just a canopy, and on the stand of the stadium too. The sky ends only at the hills and very high up, and a message tells you so.']],
   ['frc',['Frecce per sterzare','Arrows to steer'],['Sul telefono, alla guida, sotto il pollice sinistro ci sono due frecce grandi: più tieni premuto, più gira; lasci e torna dritta, e il dito può scivolare da una all\u2019altra. Valgono per auto, moto, bici, bus e barche. Chi preferisce la levetta la ritrova in Opzioni, «Sterzo sullo schermo».','On a phone, at the wheel, two big arrows sit under your left thumb: the longer you hold, the more it turns; let go and it straightens, and the finger can slide from one to the other. They work for cars, motorbikes, bicycles, buses and boats. If you prefer the stick, it is in Options, \u201cSteering on the screen\u201d.']],
   ['sve',['Disegno più leggero sui telefoni','Lighter drawing on phones'],['Il telefono disegna la stessa scena con circa metà dei triangoli: molto di quello che non si può vedere non arriva più alla scheda grafica. Sui telefoni Android lenti il mezzo risponde prima al pollice, e la prima auto che passa vicino dopo un momento tranquillo non ferma più il gioco.','The phone draws the same scene with about half the triangles: much of what cannot be seen no longer reaches the graphics chip. On slow Android phones your vehicle answers the thumb sooner, and the first car that comes near after a quiet moment no longer stops the game.']],
@@ -24475,14 +24494,16 @@ async function dbPlay(o={}){const D=DBM,p=G.p;if(D.on||D.ld)return null;D.ld=1;G
  if(v0){G.noExit=0;leaveVeh(p);v0.vx=v0.vz=0;v0.sleep=true;}covOff();G.cro=0;p.vx=p.vz=p.spd=0;p.act=null;
  DBY.nof=D.o.train?1:0;D.sv={t:performance.now(),bk:o.back||null,veh:G.veh,ped:G.ped,ani:G.ani,h:ENV.h,wx:{...WX},rain:ENV.rain,snf:ENV.snf,hid:p.hidden,mus:G.music,v0,cr:R.fov};G.veh=[];G.ped=[];G.ani=[];BKS.slice().forEach(()=>bkOff(0));PT.length=0;
  if(o.net||o.back){const g=dbGate();p.x=g[0];p.z=g[1];p.y=groundAt(p.x,p.z,terrainH(p.x,p.z)+2);}UIR.classList.toggle('dbn',!!o.net);p.hidden=true;WX.lock=1;WX.to=0;WX.cl=.35;ENV.rain=0;ENV.wet=0;ENV.h=D.o.h||17.2;for(const q of LZL.T)if(q.id==='stad')q.l.off=1;DBY.on=1;DBY.fed=0;DBY.fly=[];DBY.song=0;DBE.fill(-1);DBIM.fill(-1);G.slow=1;
- G.music=D.o.mus||'derby';SNG.set(0);SNG.k=0;SNG.step(0);UIR.classList.add('dbx');D.on=1;D.ld=0;D.plays++;dbSetup();dbScore();dbTo(D.o.train?'count':'intro');G.warp=1;await dbNap(260);UI.fade(0,.6);UI.relock();if(o.net)DBAM.ready();return new Promise(r=>D.done=r);}
+ G.music=D.o.mus||'derby';SNG.set(0);SNG.k=0;SNG.step(0);UIR.classList.add('dbx');D.on=1;D.ld=0;D.plays++;dbSetup();dbScore();dbTo(D.o.train?'count':'intro');G.warp=1;await dbNap(260);await dbGround();if(!o.net&&D.st==='intro')D.t=0;UI.fade(0,.6);UI.relock();if(o.net)DBAM.ready();return new Promise(r=>D.done=r);}
 const dbNap=ms=>new Promise(r=>setTimeout(r,ms));
+// the curtain opens when the ground close by is there, or after two seconds at most: before, whoever came from far away saw paving for a moment where the grass is
+async function dbGround(){for(let i=0;i<40&&nearLeft()>0;i++)await dbNap(50);}
 async function dbLeave(r){const D=DBM,p=G.p,S=D.sv;if(!D.on||D.ld)return;D.ld=1;UI.fade(1,.35);await dbNap(420);D.on=0;D.st='';D.me=null;D.net=null;D.wait=0;DBY.nof=0;dbSnd('off');mtnRoar(false);dbUI(0);UIR.classList.remove('dbx','dbr');DBY.on=0;for(const q of LZL.T)if(q.id==='stad')q.l.off=0;
  p.veh=null;G.veh=S.veh;G.ped=S.ped;G.ani=S.ani;Object.assign(WX,S.wx);if(S.bk&&!NET.on)WX.lock=0;ENV.rain=S.rain;ENV.snf=S.snf;ENV.h=S.bk?DBAM.city().h:(S.h+.3)%24;p.hidden=S.hid;G.music=S.mus;PT.length=0;G.shake=0;G.slow=1;
  if(S.bk){/* from the room: back to where I said yes, and the others are still there */const B=S.bk;G.ped=G.ped.filter(q=>!q.fr||AMC.P.get(q.fr.s)===q.fr);{const K=new Set([...AMC.V.values()].map(c=>c.v));G.veh=G.veh.filter(v=>v.net===undefined||K.has(v));}if(NET.on)AMC.back();const v=B.v&&G.veh.includes(B.v)&&B.v.net===undefined&&B.v.hp>0&&!B.v.sunk&&!B.v.drv?B.v:null;if(v){RIP.still(v);teleport(v.x,v.z,v.yaw,v);}else teleport(B.x,B.z,B.yaw);AMC.safe=G.t+3;p.an='idle';}
  else{const g=dbGate();p.x=g[0];p.z=g[1];p.y=groundAt(p.x,p.z,terrainH(p.x,p.z)+2);p.yaw=g[2];p.vx=p.vy=p.vz=0;p.an='idle';CM.yaw=g[2];CM.pitch=-.12;CM.idle=9;CM.fx=p.x;CM.fz=p.z;CM.fy=p.y+1.5;CM.d=3.5;}
  if(!S.bk&&S.v0&&S.v0.hp>0){const g=dbGate();if(dist2(S.v0.x,S.v0.z,g[0],g[1])>60*60&&S.v0.mine){const q=roadSpot(g[0],g[1])||null;if(q){S.v0.x=q[0];S.v0.z=q[1];S.v0.y=groundAt(q[0],q[1],terrainH(q[0],q[1])+2);if(q[2]!==undefined)S.v0.yaw=q[2];}}}
- G.lock=Math.max(0,G.lock-1);D.ld=0;G.warp=1;await dbNap(200);UI.fade(0,.5);UI.relock();save();const f=D.done;D.done=null;if(f)f(r||null);}
+ G.lock=Math.max(0,G.lock-1);D.ld=0;G.warp=1;await dbNap(200);await dbGround();UI.fade(0,.5);UI.relock();save();const f=D.done;D.done=null;if(f)f(r||null);}
 // outside the gate of the stand, on the road side: x, z and the way in
 function dbGate(){if(DBM.gt)return DBM.gt;const b=K.st,i=b.gate,P=b.P,n=P.length,a=P[i],c=P[(i+1)%n],mx=(a[0]+c[0])/2,mz=(a[1]+c[1])/2,d=dist(mx,mz,STD.x,STD.z),ux=(mx-STD.x)/d,uz=(mz-STD.z)/d;return DBM.gt=[mx+ux*5.8,mz+uz*5.8,Math.atan2(-ux,-uz)];}
 
@@ -24514,7 +24535,9 @@ function dbInput(){const D=DBM,P=INP.src==='pad',T=TOUCH,I=D.in||(D.in={}),b=PAD
  return I;}
 function dbDrive(e){const I=DBM.in,k=e.c.ct,air=e.c.on<3;if(!I)return;k.th=I.th;k.st=I.st;k.pi=I.pi;k.j=I.j?1:0;k.b=I.b?1:0;k.h=I.h&&!air?1:0;
  // in the air the stick turns the nose; with the slide button held it rolls instead
- if(I.sl&&air){k.ya=0;k.ro=I.st||I.ro;}else{k.ya=I.st;k.ro=I.ro;}}
+ if(I.sl&&air){k.ya=0;k.ro=I.st||I.ro;}else{k.ya=I.st;k.ro=I.ro;}
+ // keys and thumb: what was driving when the wheels left the grass goes on driving. To lower the nose one lets go and presses again (the flip still goes where one is pressing)
+ const g=e.hv||(e.hv=[0,0]);if(INP.src==='pad'){g[0]=g[1]=0;k.pa=k.pi;}else{if(!air){g[0]=I.pi;g[1]=I.st;}else{if(I.pi*g[0]<.06)g[0]=0;if(I.st*g[1]<.06)g[1]=0;}k.pa=g[0]?0:k.pi;if(g[1]&&!I.sl)k.ya*=.3;}}
 
 // ---- one step of the game, in the place of the city's ----
 function dbStepAll(dt){const D=DBM;G.dt=dt;G.t+=dt;G.fr=FRN;G.stats.time+=dt;laterStep();if(MISS.cur)MISS.cur.step(dt);
